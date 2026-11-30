@@ -1,28 +1,4 @@
-# Redirects for Cloudflare Pages
-# Trailing slash normalization
-/*/  /*  301
-
-# Legacy paths (if migrating from another site)
+# Cloudflare Pages redirects (one rule per line; comments only on their own line)
 /index.html  /  301
 /home.html  /  301
-
-# Service detail redirects
-/services/static-content-design  /services/static-content-design  301
 /services/reels-motion-graphics-ai-video  /services/reels-motion-ai-video  301
-/services/seo-website-growth  /services/seo-website-growth  301
-/services/social-media-page-management  /services/social-media-page-management  301
-/services/website-development  /services/website-development  301
-/services/facebook-ads-boosting  /services/facebook-ads-boosting  301
-/services/marketing-strategy-brand-development  /services/marketing-strategy-brand-development  301
-/services/photography-videography  /services/photography-videography  301
-/services/custom-software-development  /services/custom-software-development  301
-
-# Portfolio category redirects
-/portfolio/category/branding  /portfolio?filter=branding  301
-/portfolio/category/social  /portfolio?filter=social  301
-/portfolio/category/motion  /portfolio?filter=motion  301
-/portfolio/category/web  /portfolio?filter=web  301
-/portfolio/category/campaign  /portfolio?filter=campaign  301
-
-# Bengali mirror (if enabled)
-/bn/*  /:splat  200  # Handled by Astro i18n routing

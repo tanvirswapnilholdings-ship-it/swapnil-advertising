@@ -13,7 +13,6 @@ interface Props {
   canonical?: string;
   ogImage?: string;
   noindex?: boolean;
-  children: any;
 }
 
 const {
@@ -23,7 +22,6 @@ const {
   canonical,
   ogImage,
   noindex = false,
-  children,
 } = Astro.props;
 
 const siteUrl = 'https://swapnil-advertising.com';
@@ -42,6 +40,6 @@ const lang = Astro.url.pathname.startsWith('/bn') ? 'bn' : 'en';
   noindex={noindex}
 >
   <Header slot="header" />
-  <slot name="main">{children}</slot>
+  <slot />
   <Footer slot="footer" />
 </BaseLayout>

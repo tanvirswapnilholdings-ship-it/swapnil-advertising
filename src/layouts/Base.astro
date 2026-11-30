@@ -1,4 +1,5 @@
 ---
+import '../styles/global.css';
 // Base.astro — Swapnil Advertising
 // Root layout with full SEO head, structured data, font preloads, CSP-ready
 // lang: 'en' | 'bn' (default 'en')
@@ -14,7 +15,6 @@ interface Props {
   canonical?: string;
   ogImage?: string;
   noindex?: boolean;
-  children: any;
 }
 
 const {
@@ -25,7 +25,6 @@ const {
   canonical,
   ogImage = '/og.png',
   noindex = false,
-  children,
 } = Astro.props;
 
 const siteUrl = 'https://swapnil-advertising.com';
@@ -73,7 +72,7 @@ const jsonLdWebSite = {
 ---
 
 <!doctype html>
-<html lang={lang} class={`lang-${lang}`}>
+<html lang={lang} data-lang={lang} class={`lang-${lang}`}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -110,27 +109,24 @@ const jsonLdWebSite = {
   <link rel="preload" href="/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="/styles/global.css">
-
   <!-- JSON-LD structured data -->
   <script type="application/ld+json" set:html={JSON.stringify(jsonLdOrg)}></script>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLdWebSite)}></script>
 
   <!-- Analytics — loaded after first interaction (see analytics.ts) -->
-  {ga4Id && `
+  {ga4Id && <Fragment set:html={`
     <script async src="https://www.googletagmanager.com/gtag/js?id=${ga4Id}"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4Id}');</script>
-  `}
-  {metaPixelId && `
+  `} />}
+  {metaPixelId && <Fragment set:html={`
     <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');</script>
     <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1"></noscript>
-  `}
-  {cfAnalyticsToken && `
+  `} />}
+  {cfAnalyticsToken && <Fragment set:html={`
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${cfAnalyticsToken}"}'></script>
-  `}
+  `} />}
 
-  {noindex && '<meta name="robots" content="noindex, nofollow">'}
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
 
   <!-- View Transitions (progressive enhancement) -->
   <meta name="view-transition" content="same-origin">
@@ -142,15 +138,13 @@ const jsonLdWebSite = {
   <script is:inline>
     // Mark HTML as JS-enabled for progressive enhancement
     document.documentElement.classList.add('js');
-    // Store lang for other scripts
-    document.documentElement.dataset.lang = '{lang}';
   </script>
 </head>
 <body class={darkTop ? 'dark-top' : ''}>
   <a class="skip-link" href="#main">Skip to content</a>
   <slot name="header" />
-  <main id="main">{children}</main>
+  <main id="main"><slot /></main>
   <slot name="footer" />
-  <script type="module" src="/scripts/main.ts"></script>
+  <script>import '../scripts/main';</script>
 </body>
 </html>
