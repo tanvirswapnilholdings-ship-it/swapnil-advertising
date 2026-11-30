@@ -1,0 +1,44 @@
+/* ==========================================================================
+   CTA BAND — Swapnil Advertising
+   ========================================================================== */
+
+.cta-band {
+  position: relative;
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: var(--space-10) 0;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+
+.cta-band::before,
+.cta-band::after {
+  content: '';
+  position: absolute;
+  width: 150%;
+  height: var(--ribbon-width);
+  background: var(--grad-brand);
+  transform: skewY(var(--ribbon-skew));
+  opacity: 0.1;
+  animation: cta-ribbon 40s ease-in-out infinite;
+}
+.cta-band::before { top: 15%; left: -25%; animation-delay: 0s; }
+.cta-band::after { bottom: 10%; right: -25%; background: var(--grad-orange); animation-delay: -20s; }
+@keyframes cta-ribbon {
+  0%, 100% { transform: skewY(var(--ribbon-skew)) translateX(-3%); }
+  50% { transform: skewY(var(--ribbon-skew)) translateX(3%); }
+}
+
+.cta-band .wrap { position: relative; z-index: 1; max-width: 720px; }
+.cta-band h2 { font-size: var(--step-4); margin-bottom: var(--space-3); }
+.cta-band .lead { color: var(--color-muted); margin-bottom: var(--space-6); }
+.cta-band .hero-actions { justify-content: center; }
+
+/* Magnetic button (uses data-magnetic attribute) */
+.cta-band .btn[data-magnetic] { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-band::before,
+  .cta-band::after { animation: none !important; }
+}

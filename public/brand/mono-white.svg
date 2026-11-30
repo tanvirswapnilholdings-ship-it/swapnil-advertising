@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 138" preserveAspectRatio="xMidYMid meet">
+  <!-- Green ribbon (top) - white -->
+  <path d="M20,60 Q60,30 100,50 Q140,70 180,50 Q220,30 260,50 Q300,70 340,50 Q380,30 420,50 Q460,70 480,60" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M20,70 Q60,40 100,60 Q140,80 180,60 Q220,40 260,60 Q300,80 340,60 Q380,40 420,60 Q460,80 480,70" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Orange ribbon (bottom) - white -->
+  <path d="M480,78 Q440,108 400,88 Q360,68 320,88 Q280,108 240,88 Q200,68 160,88 Q120,108 80,88 Q40,68 20,78" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M480,68 Q440,98 400,78 Q360,58 320,78 Q280,98 240,78 Q200,58 160,78 Q120,98 80,78 Q40,58 20,68" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Wordmark "Swapnil" - white -->
+  <text x="200" y="52" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="48" fill="#ffffff" text-anchor="middle" letter-spacing="-1">Swapnil</text>
+
+  <!-- Descriptor "advertising" - white -->
+  <text x="200" y="92" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="400" font-size="16" fill="#ffffff" text-anchor="middle" letter-spacing="5.6">advertising</text>
+</svg>

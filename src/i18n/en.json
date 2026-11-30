@@ -1,0 +1,111 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "pricing": "Pricing",
+    "blog": "Blog",
+    "about": "About",
+    "getQuote": "Get a Quote"
+  },
+  "hero": {
+    "eyebrow": "Digital marketing agency · Dhaka & worldwide",
+    "headline": "Growth that moves forward.",
+    "subhead": "Strategy, creative, media and technology — one team, measurable results for brands in Bangladesh and beyond.",
+    "ctaPrimary": "View packages",
+    "ctaSecondary": "Get a free consultation"
+  },
+  "trustPoints": [
+    "Monthly packages, cancel anytime",
+    "Pay in BDT (bKash, Nagad, cards) or USD",
+    "Dedicated account manager"
+  ],
+  "services": {
+    "eyebrow": "Our services",
+    "title": "Everything your brand needs to grow online",
+    "lead": "Nine services, one team — from the first post to custom software."
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "title": "Four steps to results",
+    "steps": [
+      { "title": "Discover", "desc": "We learn your business, audience, and goals through workshops and research." },
+      { "title": "Plan", "desc": "A clear strategy, content calendar, and budget — approved before we start." },
+      { "title": "Create & Launch", "desc": "Design, video, ads, and web — produced in-house, reviewed with you, then live." },
+      { "title": "Measure & Grow", "desc": "Monthly reports, transparent metrics, and continuous optimization." }
+    ]
+  },
+  "portfolio": {
+    "eyebrow": "Selected work",
+    "title": "Work we are proud of",
+    "viewAll": "View all projects"
+  },
+  "pricing": {
+    "eyebrow": "Simple packages, clear prices",
+    "title": "Choose the plan that fits your stage",
+    "currency": { "bdt": "৳ BDT", "usd": "$ USD" },
+    "custom": "Need something custom? Let's talk."
+  },
+  "whyUs": {
+    "title": "Why Swapnil",
+    "items": [
+      "One team, every channel — strategy, creative, media, tech under one roof",
+      "Transparent monthly packages — clear deliverables, no surprises",
+      "Local + global — serving Bangladeshi and international brands, in Bangla and English",
+      "Reports you can read — simple monthly reports focused on results, not vanity metrics"
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Client voices",
+    "title": "What our partners say"
+  },
+  "blog": {
+    "eyebrow": "From the blog",
+    "title": "Ideas, playbooks, and perspectives",
+    "readMore": "Read article",
+    "minRead": "{count} min read"
+  },
+  "cta": {
+    "title": "Ready to grow your brand?",
+    "lead": "Tell us about your business — we reply within one working day.",
+    "button": "Get a free quote",
+    "whatsapp": "Chat on WhatsApp"
+  },
+  "footer": {
+    "tagline": "Advertising that earns its place in your budget. Strategy, creative, media and technology — one team, measurable growth.",
+    "services": "Services",
+    "company": "Company",
+    "contact": "Contact",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "refund": "Refund Policy",
+    "rights": "© {year} Swapnil Advertising. All rights reserved."
+  },
+  "forms": {
+    "name": "Your name *",
+    "email": "Email *",
+    "phone": "Phone / WhatsApp",
+    "company": "Company / brand",
+    "service": "Service you need",
+    "budget": "Monthly budget",
+    "message": "Tell us about your project *",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Thanks! We'll be in touch soon.",
+    "error": "Something went wrong. Please try again.",
+    "required": "* Required",
+    "selectService": "Choose…",
+    "budgetOptions": {
+      "under20k": "Under ৳20,000 / $200 per month",
+      "20to50k": "৳20,000 – ৳50,000 / $200 – $500",
+      "50to150k": "৳50,000 – ৳1,50,000 / $500 – $1,500",
+      "above150k": "Above ৳1,50,000 / $1,500",
+      "notSure": "Not sure yet"
+    }
+  },
+  "lang": {
+    "en": "English",
+    "bn": "বাংলা"
+  }
+}

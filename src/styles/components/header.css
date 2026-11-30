@@ -1,0 +1,281 @@
+/* ==========================================================================
+   HEADER — Swapnil Advertising
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out),
+    height var(--dur-ui) var(--ease-out);
+}
+
+.site-header.scrolled {
+  border-color: var(--color-line);
+  box-shadow: var(--shadow-2);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.site-header.shrink { height: 64px; }
+
+.header-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: var(--space-6);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.brand img { height: auto; width: auto; }
+
+/* Logo variants */
+.logo-dark { display: block; }
+.logo-light { display: none; }
+
+/* Transparent header over dark hero */
+.dark-top .site-header:not(.scrolled) {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.dark-top .site-header:not(.scrolled) .logo-dark { display: none; }
+.dark-top .site-header:not(.scrolled) .logo-light { display: block; }
+.dark-top .site-header:not(.scrolled) .nav-toggle { color: var(--color-white); }
+
+@media (min-width: 1081px) {
+  .dark-top .site-header:not(.scrolled) .nav ul a,
+  .dark-top .site-header:not(.scrolled) .lang { color: rgba(255,255,255,0.9); }
+  .dark-top .site-header:not(.scrolled) .nav ul a:hover,
+  .dark-top .site-header:not(.scrolled) .lang:hover {
+    background: rgba(255,255,255,0.08);
+    color: var(--color-white);
+  }
+  .dark-top .site-header:not(.scrolled) .nav ul a[aria-current] {
+    color: var(--color-white);
+    background: rgba(255,255,255,0.1);
+  }
+}
+
+/* Navigation */
+.nav { display: flex; align-items: center; gap: var(--space-7); }
+
+.nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav ul a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-weight: var(--fw-medium);
+  font-size: var(--step-0);
+  white-space: nowrap;
+  transition: background var(--dur-micro), color var(--dur-micro);
+}
+.nav ul a:hover { background: var(--color-tint); color: var(--color-ink); }
+.nav ul a[aria-current] { color: var(--color-primary); background: var(--color-primary-light); }
+
+.nav ul a .ui,
+.nav .sub-toggle .ui:not(.chev) {
+  color: var(--color-muted);
+  transition: color var(--dur-micro);
+  flex-shrink: 0;
+}
+.nav ul a:hover .ui,
+.nav .sub-toggle:hover .ui:not(.chev),
+.nav ul a[aria-current] .ui,
+.has-sub.in-path > .sub-toggle .ui:not(.chev) { color: var(--color-primary); }
+
+/* Pricing dropdown */
+.has-sub { position: relative; }
+
+.nav .sub-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 0;
+  background: none;
+  font: var(--fw-medium) var(--step-0) var(--font-body);
+  color: var(--color-ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-micro);
+}
+.nav .sub-toggle:hover { background: var(--color-tint); }
+.sub-toggle .chev {
+  transition: transform var(--dur-ui) var(--ease-out);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+.has-sub.open .sub-toggle .chev,
+.has-sub:hover .sub-toggle .chev { transform: rotate(180deg); }
+
+.nav .sub {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  margin: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--dur-ui), transform var(--dur-ui), visibility var(--dur-ui);
+  z-index: var(--z-dropdown);
+}
+.nav .sub::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: -10px;
+  height: 10px;
+}
+.nav .sub a {
+  padding: var(--space-3) var(--space-3);
+  font-size: var(--step--1);
+  line-height: 1.35;
+  border-radius: var(--radius-sm);
+}
+.nav .sub a.has-i {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.nav .sub a.has-i .ui {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-tint);
+  color: var(--color-primary);
+  flex-shrink: 0;
+  transition: background var(--dur-micro), color var(--dur-micro);
+}
+.nav .sub a.has-i:hover .ui,
+.nav .sub a.has-i[aria-current] .ui {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+.nav .sub a:hover { background: var(--color-tint); }
+
+.has-sub:hover > .sub,
+.has-sub:focus-within > .sub,
+.has-sub.open > .sub {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Language switch */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink);
+  font-weight: var(--fw-medium);
+  font-size: var(--step--1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-micro), color var(--dur-micro);
+}
+.lang:hover { background: var(--color-tint); color: var(--color-ink); }
+.lang svg { flex-shrink: 0; }
+
+/* Nav extra (lang + CTA) */
+.nav-extra { display: flex; align-items: center; gap: var(--space-4); }
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--color-ink);
+  padding: var(--space-3);
+  margin-right: calc(var(--space-3) * -1);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-micro);
+}
+.nav-toggle:hover { background: var(--color-tint); }
+
+/* Mobile drawer */
+@media (max-width: 1080px) {
+  .nav-toggle { display: flex; }
+
+  .nav {
+    position: fixed;
+    inset: 0 var(--space-6) 0 auto;
+    width: min(320px, 100vw - var(--space-6));
+    max-width: 100%;
+    flex-direction: column;
+    padding: var(--space-8) var(--space-6) var(--space-6);
+    background: var(--color-white);
+    box-shadow: var(--shadow-3);
+    transform: translateX(100%);
+    transition: transform var(--dur-ui) var(--ease-out);
+    z-index: var(--z-dropdown);
+    overflow-y: auto;
+  }
+  .nav.open { transform: translateX(0); }
+
+  .nav ul { flex-direction: column; width: 100%; gap: 0; }
+  .nav ul a { width: 100%; justify-content: flex-start; padding: var(--space-3) var(--space-2); }
+  .nav ul a:hover { background: var(--color-tint); }
+
+  .has-sub .sub-toggle { width: 100%; justify-content: space-between; }
+  .nav .sub {
+    position: static;
+    opacity: 1; visibility: visible; transform: none;
+    box-shadow: none; border: none; background: var(--color-tint);
+    padding-left: var(--space-4); margin-top: var(--space-2);
+    border-radius: var(--radius-sm);
+    display: none;
+  }
+  .has-sub.open > .sub { display: flex; flex-direction: column; }
+
+  .nav-extra { flex-direction: column; width: 100%; margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-line); }
+  .nav-extra .btn { width: 100%; }
+  .nav-extra .lang { width: 100%; justify-content: center; }
+
+  /* Body scroll lock when drawer open */
+  body.nav-open { overflow: hidden; }
+}
+
+/* Tablet adjustments */
+@media (min-width: 1081px) and (max-width: 1280px) {
+  .nav { gap: var(--space-4); }
+  .nav ul a, .nav .sub-toggle { padding: var(--space-2) var(--space-2); font-size: var(--step--1); }
+  .brand img { width: 150px; }
+  .lang span { display: none; }
+}

@@ -1,0 +1,109 @@
+---
+// portfolio.astro — Portfolio Grid with Filter
+import PageLayout from '../layouts/Page.astro';
+
+const title = `Portfolio — ${'Swapnil Advertising'}`;
+const description = `Selected work: branding, social media, motion graphics, websites, and campaigns for clients across industries.`;
+---
+
+<PageLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h1>Work we are proud of</h1>
+      <p class="lead">SAMPLE: Real portfolio projects will appear here with case studies, results, and client testimonials.</p>
+    </div>
+  </section>
+
+  <section class="section" id="portfolio">
+    <div class="wrap-wide">
+      <!-- Filter chips -->
+      <div class="pf-filter" role="group" aria-label="Filter projects by category">
+        <button class="chip on" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="branding" aria-pressed="false">Branding & Logo</button>
+        <button class="chip" data-filter="social" aria-pressed="false">Social Media</button>
+        <button class="chip" data-filter="motion" aria-pressed="false">Motion & Video</button>
+        <button class="chip" data-filter="web" aria-pressed="false">Websites</button>
+        <button class="chip" data-filter="campaign" aria-pressed="false">Campaigns</button>
+      </div>
+
+      <div class="pf-grid" id="pf-grid">
+        <!-- Placeholder projects -->
+        <a class="pf reveal" href="/portfolio/project-1" data-pf data-title="SAMPLE: Brand Identity for Tech Startup" data-sub="Technology · Branding" data-link="/portfolio/project-1" data-images="" data-cat="branding">
+          <div class="pf-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 17"/></svg></div><span class="pf-hover"><span>View project</span></span></div>
+          <div class="pf-meta"><h3>SAMPLE: Brand Identity for Tech Startup</h3><p>Technology · Branding</p></div>
+        </a>
+
+        <a class="pf reveal" href="/portfolio/project-2" data-pf data-title="SAMPLE: E-commerce Website for Fashion Brand" data-sub="Fashion · Website" data-link="/portfolio/project-2" data-images="" data-cat="web">
+          <div class="pf-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 17"/></svg></div><span class="pf-hover"><span>View project</span></span></div>
+          <div class="pf-meta"><h3>SAMPLE: E-commerce Website for Fashion Brand</h3><p>Fashion · Website</p></div>
+        </a>
+
+        <a class="pf reveal" href="/portfolio/project-3" data-pf data-title="SAMPLE: Social Campaign for FMCG" data-sub="FMCG · Social Media" data-link="/portfolio/project-3" data-images="" data-cat="social">
+          <div class="pf-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 17"/></svg></div><span class="pf-hover"><span>View project</span></span></div>
+          <div class="pf-meta"><h3>SAMPLE: Social Campaign for FMCG</h3><p>FMCG · Social Media</p></div>
+        </a>
+
+        <a class="pf reveal" href="/portfolio/project-4" data-pf data-title="SAMPLE: Motion Graphics for Real Estate" data-sub="Real Estate · Motion" data-link="/portfolio/project-4" data-images="" data-cat="motion">
+          <div class="pf-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 17"/></svg></div><span class="pf-hover"><span>View project</span></span></div>
+          <div class="pf-meta"><h3>SAMPLE: Motion Graphics for Real Estate</h3><p>Real Estate · Motion</p></div>
+        </a>
+
+        <a class="pf reveal" href="/portfolio/project-5" data-pf data-title="SAMPLE: SEO Growth for SaaS" data-sub="SaaS · SEO" data-link="/portfolio/project-5" data-images="" data-cat="campaign">
+          <div class="pf-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 17"/></svg></div><span class="pf-hover"><span>View project</span></span></div>
+          <div class="pf-meta"><h3>SAMPLE: SEO Growth for SaaS</h3><p>SaaS · SEO</p></div>
+        </a>
+
+        <a class="pf reveal" href="/portfolio/project-6" data-pf data-title="SAMPLE: Reels Series for Food Brand" data-sub="Food · Reels" data-link="/portfolio/project-6" data-images="" data-cat="motion">
+          <div class="pf-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 17"/></svg></div><span class="pf-hover"><span>View project</span></span></div>
+          <div class="pf-meta"><h3>SAMPLE: Reels Series for Food Brand</h3><p>Food · Reels</p></div>
+        </a>
+
+        <a class="pf reveal" href="/portfolio/project-7" data-pf data-title="SAMPLE: Website Redesign for NGO" data-sub="Non-profit · Website" data-link="/portfolio/project-7" data-images="" data-cat="web">
+          <div class="pf-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 17"/></svg></div><span class="pf-hover"><span>View project</span></span></div>
+          <div class="pf-meta"><h3>SAMPLE: Website Redesign for NGO</h3><p>Non-profit · Website</p></div>
+        </a>
+
+        <a class="pf reveal" href="/portfolio/project-8" data-pf data-title="SAMPLE: Meta Ads Campaign for EdTech" data-sub="Education · Ads" data-link="/portfolio/project-8" data-images="" data-cat="campaign">
+          <div class="pf-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 17"/></svg></div><span class="pf-hover"><span>View project</span></span></div>
+          <div class="pf-meta"><h3>SAMPLE: Meta Ads Campaign for EdTech</h3><p>Education · Ads</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Have a project in mind?</h2>
+      <p class="lead">We'd love to hear about it. Get a free consultation.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/get-a-quote">Get a free quote <svg class="ui ico ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-whatsapp btn-lg" href="https://wa.me/8801711924279" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<script>
+// Portfolio filter (progressive enhancement)
+document.addEventListener('DOMContentLoaded', () => {
+  const chips = document.querySelectorAll('.pf-filter .chip');
+  const items = document.querySelectorAll('#pf-grid .pf');
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const filter = chip.dataset.filter;
+      chips.forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+      chip.classList.add('on');
+      chip.setAttribute('aria-pressed', 'true');
+
+      items.forEach(item => {
+        const cat = item.dataset.cat;
+        const show = filter === 'all' || cat === filter;
+        item.style.display = show ? 'block' : 'none';
+      });
+    });
+  });
+});
+</script>

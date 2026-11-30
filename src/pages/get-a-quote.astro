@@ -1,0 +1,186 @@
+---
+// get-a-quote.astro — Get a Quote Page (Multi-select services)
+import { getSiteContent, getPackages } from '../lib/site-content';
+import PageLayout from '../layouts/Page.astro';
+
+const [siteContent, packages] = await Promise.all([
+  getSiteContent(),
+  getPackages(),
+]);
+
+const { brand, services } = siteContent;
+const title = `Get a Quote — ${brand?.name || 'Swapnil Advertising'}`;
+const description = `Get a custom quote for your digital marketing project. Select services, budget range, and tell us about your goals. We'll reply within one working day.`;
+---
+
+<PageLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Get a quote</p>
+      <h1>Tell us what you need</h1>
+      <p class="lead">Select services, set your budget, and describe your project. We'll send a tailored proposal within one working day.</p>
+    </div>
+  </section>
+
+  <section class="section" id="get-a-quote">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>What's included</h2>
+          <p class="lead">Every quote includes a breakdown by service, timeline, team, and measurable KPIs.</p>
+
+          <div class="quote-services">
+            <h3 style="margin-bottom: var(--space-4);">Select services</h3>
+            <div class="checkbox-group" id="service-selector">
+              {services.map((svc, i) => (
+                <label class="checkbox-item">
+                  <input type="checkbox" name="services" value={svc.id} data-onchange>
+                  <span>{svc.name}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-6);">
+            <h3 style="margin-bottom: var(--space-4);">Budget range</h3>
+            <div class="budget-select" id="budget-selector">
+              <label class="budget-option">
+                <input type="radio" name="budget" value="under20k">
+                <span>Under ৳20,000 / $200 per month</span>
+              </label>
+              <label class="budget-option">
+                <input type="radio" name="budget" value="20to50k">
+                <span>৳20,000 – ৳50,000 / $200 – $500</span>
+              </label>
+              <label class="budget-option">
+                <input type="radio" name="budget" value="50to150k">
+                <span>৳50,000 – ৳1,50,000 / $500 – $1,500</span>
+              </label>
+              <label class="budget-option">
+                <input type="radio" name="budget" value="above150k">
+                <span>Above ৳1,50,000 / $1,500</span>
+              </label>
+              <label class="budget-option">
+                <input type="radio" name="budget" value="notsure" checked>
+                <span>Not sure yet</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <form class="lead-form" action="/api/lead" method="POST" data-lead-form novalidate>
+            <input type="hidden" name="source" value="get-a-quote">
+            <input type="hidden" name="hp" class="honeypot" tabindex="-1" autocomplete="off">
+            <input type="hidden" name="services" id="services-hidden" value="">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Your name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="name" name="name" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email <span class="required">*</span></label>
+                <input class="form-input" type="email" id="email" name="email" required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone / WhatsApp</label>
+                <input class="form-input" type="tel" id="phone" name="phone" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="company">Company / brand</label>
+                <input class="form-input" type="text" id="company" name="company" autocomplete="organization">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="timeline">Desired timeline</label>
+              <select class="form-select" id="timeline" name="timeline">
+                <option value="">Choose…</option>
+                <option value="asap">ASAP</option>
+                <option value="1month">Within 1 month</option>
+                <option value="3months">Within 3 months</option>
+                <option value="exploring">Just exploring</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Tell us about your project <span class="required">*</span></label>
+              <textarea class="form-textarea" id="message" name="message" rows="6" required placeholder="Goals, challenges, target audience, competitors, inspiration, anything else…"></textarea>
+            </div>
+
+            <div class="cf-turnstile" data-sitekey=""></div>
+
+            <div class="form-msg" data-ok="Thanks! We'll send a tailored proposal soon." data-err="Something went wrong. Please try again."></div>
+
+            <button class="btn btn-primary btn-block btn-lg" type="submit" data-busy="Sending…">Get my quote</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary sidebar (shown on desktop) -->
+  <aside class="quote-summary" style="display:none; position:sticky; top:calc(76px + var(--space-6)); padding:var(--space-6); background:var(--color-tint); border-radius:var(--radius-md); border:1px solid var(--color-line); height:fit-content;">
+    <h3 style="margin-bottom:var(--space-4);">Your selection</h3>
+    <div id="quote-summary-services" style="margin-bottom:var(--space-4);">
+      <p class="muted sm">No services selected yet</p>
+    </div>
+    <div id="quote-summary-budget" style="margin-bottom:var(--space-4);">
+      <p class="muted sm">Budget: Not specified</p>
+    </div>
+  </aside>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Prefer to chat directly?</h2>
+      <p class="lead">We're just a message away.</p>
+      <div class="hero-actions">
+        <a class="btn btn-whatsapp btn-lg" href="https://wa.me/8801711924279" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        <a class="btn btn-primary btn-lg" href="tel:+8801711924279">Call us</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<script>
+function updateSummary() {
+  const checkboxes = document.querySelectorAll('#service-selector input[type="checkbox"]:checked');
+  const budget = document.querySelector('#budget-selector input[type="radio"]:checked');
+  const servicesHidden = document.getElementById('services-hidden');
+  const summaryServices = document.getElementById('quote-summary-services');
+  const summaryBudget = document.getElementById('quote-summary-budget');
+
+  servicesHidden.value = Array.from(checkboxes).map(c => c.value).join(', ');
+
+  if (checkboxes.length) {
+    summaryServices.innerHTML = Array.from(checkboxes).map(c => `<p class="sm">• ${c.nextElementSibling.textContent}</p>`).join('');
+  } else {
+    summaryServices.innerHTML = '<p class="muted sm">No services selected yet</p>';
+  }
+
+  if (budget) {
+    summaryBudget.innerHTML = `<p class="muted sm">Budget: ${budget.nextElementSibling.textContent}</p>`;
+  }
+}
+
+// Attach event listeners
+document.querySelectorAll('#service-selector input[data-onchange]').forEach(input => {
+  input.addEventListener('change', updateSummary);
+});
+document.querySelectorAll('#budget-selector input[type="radio"]').forEach(input => {
+  input.addEventListener('change', updateSummary);
+});
+
+// Show summary sidebar on desktop
+if (window.matchMedia('(min-width: 1081px)').matches) {
+  document.querySelector('.quote-summary')?.style.setProperty('display', 'block');
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', updateSummary);
+</script>

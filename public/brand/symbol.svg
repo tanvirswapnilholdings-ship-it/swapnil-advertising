@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">
+  <!-- Green ribbon (top) -->
+  <path d="M20,60 Q60,30 100,50 Q140,70 180,50" fill="none" stroke="#008048" stroke-width="18" stroke-linecap="round"/>
+  <path d="M20,70 Q60,40 100,60 Q140,80 180,60" fill="none" stroke="#12a66a" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Orange ribbon (bottom) -->
+  <path d="M180,140 Q140,170 100,150 Q60,130 20,150" fill="none" stroke="#f07020" stroke-width="18" stroke-linecap="round"/>
+  <path d="M180,130 Q140,160 100,140 Q60,120 20,140" fill="none" stroke="#ff8a3d" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+</svg>

@@ -1,0 +1,13 @@
+/* ==========================================================================
+   BLOG PAGES — Swapnil Advertising
+   ========================================================================== */
+
+#blog .post-filter { margin-bottom: var(--space-8); }
+#blog .post-grid { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 1080px) {
+  #blog .post-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  #blog .post-grid { grid-template-columns: 1fr; }
+}

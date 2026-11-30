@@ -1,0 +1,62 @@
+---
+// terms.astro — Terms of Service
+import PageLayout from '../layouts/Page.astro';
+
+const title = `Terms of Service — ${'Swapnil Advertising'}`;
+const description = `Swapnil Advertising Terms of Service: governing your use of our website and services.`;
+
+// Placeholder strings
+const PH = {
+  LAST_UPDATED_DATE: '{LAST_UPDATED_DATE}',
+};
+---
+
+<PageLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms of Service</h1>
+      <p class="lead">Last updated: {PH.LAST_UPDATED_DATE}. By using swapniladvertising.com ("the Site") and engaging Swapnil Advertising ("we", "us", "our") for services, you agree to these terms.</p>
+    </div>
+  </section>
+
+  <section class="section" id="legal">
+    <div class="wrap">
+      <div class="legal-content">
+        <div class="legal-notice">
+          <strong>SAMPLE NOTICE:</strong> This is placeholder text. Replace with legally reviewed terms before launch.
+        </div>
+
+        <h2>1. Services</h2>
+        <p>We provide digital marketing services including strategy, creative, media buying, SEO, website development, and custom software. Scope, timeline, and deliverables are defined in a separate proposal or statement of work.</p>
+
+        <h2>2. Client responsibilities</h2>
+        <p>You agree to provide timely access, assets, approvals, and information necessary for us to perform the services. Delays on your part may affect timelines and costs.</p>
+
+        <h2>3. Fees and payment</h2>
+        <p>Fees are as agreed in the proposal. Monthly packages are billed in advance. Payment methods: BDT via bKash, Nagad, cards, or bank transfer; USD via card or wire. Late payments may incur a 1.5% monthly charge.</p>
+
+        <h2>4. Intellectual property</h2>
+        <p>Upon full payment, deliverables created specifically for you are assigned to you. We retain rights to our methodologies, tools, and pre-existing work. You grant us a license to use your brand assets solely for service delivery.</p>
+
+        <h2>5. Confidentiality</h2>
+        <p>Both parties agree to keep confidential information private and use it only for the engagement. This survives termination.</p>
+
+        <h2>6. Termination</h2>
+        <p>Either party may terminate with 30 days' written notice. Monthly packages may be cancelled anytime with notice before the next billing cycle. Fees for work completed are non-refundable.</p>
+
+        <h2>7. Limitation of liability</h2>
+        <p>Our total liability shall not exceed the fees paid in the 12 months preceding the claim. We are not liable for indirect, incidental, or consequential damages.</p>
+
+        <h2>8. Governing law</h2>
+        <p>These terms are governed by the laws of Bangladesh. Disputes resolve in Dhaka courts.</p>
+
+        <h2>9. Changes</h2>
+        <p>We may update these terms. Continued use after changes constitutes acceptance.</p>
+
+        <h2>10. Contact</h2>
+        <p>Questions? Email <a href="mailto:hello@swapniladvertising.com">hello@swapniladvertising.com</a>.</p>
+      </div>
+    </div>
+  </section>
+</PageLayout>

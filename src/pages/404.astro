@@ -1,0 +1,32 @@
+---
+// 404.astro — 404 Page
+import PageLayout from '../layouts/Page.astro';
+
+const title = `Page Not Found — ${'Swapnil Advertising'}`;
+const description = `Sorry, we couldn't find that page.`;
+---
+
+<PageLayout title={title} description={description} noindex={true}>
+  <section id="not-found">
+    <div class="not-found">
+      <!-- Animated brand symbol -->
+      <svg class="not-found-symbol" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g>
+          <path d="M20,60 Q60,30 100,50 Q140,70 180,50" stroke="var(--green-600)" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M180,140 Q140,170 100,150 Q60,130 20,150" stroke="var(--orange-500)" stroke-width="12" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <div class="code">404</div>
+      <h1>Page not found</h1>
+      <p class="lead">Sorry, we couldn't find the page you're looking for. It might have been moved or doesn't exist.</p>
+
+      <div class="not-found-links">
+        <a class="btn btn-primary" href="/">Back to home</a>
+        <a class="btn btn-ghost" href="/services">Our services</a>
+        <a class="btn btn-ghost" href="/portfolio">Portfolio</a>
+        <a class="btn btn-ghost" href="/contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>

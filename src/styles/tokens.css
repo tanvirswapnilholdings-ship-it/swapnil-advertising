@@ -1,0 +1,199 @@
+/* ==========================================================================
+   DESIGN TOKENS — Swapnil Advertising
+   ========================================================================== */
+
+/* --- Colour (sampled from logo; verified for WCAG 2.2 AA) --- */
+:root {
+  /* Brand green — primary actions, headings emphasis, gradients */
+  --green-700: #00693b;   /* hover / pressed */
+  --green-600: #008048;   /* PRIMARY (sampled from logo wordmark) */
+  --green-500: #12a66a;   /* light end of symbol gradient (verified) */
+  --green-400: #34c78a;
+  --green-50:  #eaf6f0;   /* subtle backgrounds */
+
+  /* Brand orange — accent, one hero CTA per page, small graphic details */
+  --orange-700: #b8490f;  /* darker orange for small text (4.5:1 on white) */
+  --orange-600: #e86820;  /* sampled from logo symbol */
+  --orange-500: #f07020;  /* ACCENT (sampled from logo descriptor) */
+  --orange-400: #ff8a3d;
+  --orange-50:  #fef1e8;
+
+  /* Neutrals — tinted slightly green so they sit with the brand */
+  --ink:       #0a1410;   /* near-black, dark sections */
+  --ink-2:     #12201a;   /* elevated dark */
+  --text:      #26332d;   /* body copy */
+  --muted:     #5b6862;   /* secondary copy */
+  --line:      #e1e8e4;   /* borders, dividers */
+  --tint:      #f4f8f6;   /* section alt background */
+  --bg:        #ffffff;   /* page background */
+
+  /* Gradients */
+  --grad-brand:   linear-gradient(100deg, var(--green-600), var(--green-500) 55%, var(--orange-500));
+  --grad-green:   linear-gradient(135deg, var(--green-600), var(--green-500));
+  --grad-orange:  linear-gradient(135deg, var(--orange-600), var(--orange-400));
+  --grad-conic:   conic-gradient(from 0deg, var(--green-600), var(--green-500), var(--orange-500), var(--green-600));
+
+  /* Semantic aliases (use these in components) */
+  --color-primary:        var(--green-600);
+  --color-primary-hover:  var(--green-700);
+  --color-primary-light:  var(--green-50);
+  --color-accent:         var(--orange-500);
+  --color-accent-hover:   var(--orange-600);
+  --color-accent-text:    var(--orange-700);  /* for text on white */
+  --color-accent-on:      var(--ink);         /* text on accent button */
+  --color-ink:            var(--ink);
+  --color-ink-2:          var(--ink-2);
+  --color-text:           var(--text);
+  --color-muted:          var(--muted);
+  --color-line:           var(--line);
+  --color-tint:           var(--tint);
+  --color-bg:             var(--bg);
+  --color-white:          #ffffff;
+
+  /* Focus ring */
+  --focus-ring:           var(--green-500);
+  --focus-ring-offset:    2px;
+
+  /* --- Typography --- */
+  --font-display: 'Plus Jakarta Sans', 'Anek Bangla', system-ui, sans-serif;
+  --font-body:    'Inter', 'Hind Siliguri', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Font weights */
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-extrabold: 800;
+
+  /* Modular scale 1.25 (major third) — fluid with clamp() */
+  --step--2: clamp(0.64rem, 0.62rem + 0.1vw, 0.72rem);   /* ~10px */
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.9rem);     /* ~13px */
+  --step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.125rem);    /* 16–18px body */
+  --step-1:  clamp(1.25rem, 1.2rem + 0.25vw, 1.4rem);    /* ~20px */
+  --step-2:  clamp(1.56rem, 1.5rem + 0.3vw, 1.75rem);    /* ~25px */
+  --step-3:  clamp(1.95rem, 1.85rem + 0.5vw, 2.2rem);    /* ~31px */
+  --step-4:  clamp(2.44rem, 2.3rem + 0.7vw, 2.75rem);    /* ~39px */
+  --step-5:  clamp(3.05rem, 2.8rem + 1.25vw, 3.5rem);    /* ~49px */
+  --step-6:  clamp(3.8rem, 3.4rem + 2vw, 4.4rem);        /* ~62px */
+
+  /* Line heights */
+  --lh-tight:   1.1;
+  --lh-snug:    1.2;
+  --lh-normal:  1.6;
+  --lh-relaxed: 1.65;
+  --lh-bengali: 1.75;
+
+  /* Letter spacing */
+  --ls-tight:   -0.02em;
+  --ls-normal:  0;
+  --ls-wide:    0.02em;
+  --ls-wider:   0.1em;
+  --ls-descriptor: 0.35em;  /* logo "advertising" style */
+
+  /* --- Spacing (8-pt grid) --- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* Section padding */
+  --section-padding-y:       var(--space-9);  /* 96px desktop */
+  --section-padding-y-tablet: var(--space-8); /* 64px */
+  --section-padding-y-mobile: var(--space-7); /* 48px */
+
+  /* Layout */
+  --container-max:    1200px;
+  --container-wide:   1360px;  /* portfolio wall */
+  --gutter:           var(--space-5); /* 24px */
+  --gutter-mobile:    var(--space-4); /* 16px */
+
+  /* Border radius */
+  --radius-sm:   12px;
+  --radius-md:   20px;
+  --radius-full: 999px;
+
+  /* Shadows — soft, layered, tinted with ink */
+  --shadow-1: 0 1px 2px rgba(10,20,16,0.04), 0 4px 8px -4px rgba(10,20,16,0.08);
+  --shadow-2: 0 4px 12px -4px rgba(10,20,16,0.08), 0 12px 24px -12px rgba(10,20,16,0.12);
+  --shadow-3: 0 12px 32px -12px rgba(10,20,16,0.14), 0 24px 48px -24px rgba(10,20,16,0.18);
+  --shadow-card-hover: 0 20px 40px -20px rgba(10,20,16,0.18);
+
+  /* Transitions / Timing */
+  --dur-micro:  150ms;
+  --dur-ui:     260ms;
+  --dur-reveal: 700ms;
+  --dur-hero:   1100ms;
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);       /* entrances */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);      /* state transitions */
+  --ease-in:    cubic-bezier(0.55, 0, 1, 0.45);        /* exits */
+  --stagger:    70ms;
+
+  /* Z-index scale */
+  --z-below:   -1;
+  --z-base:     1;
+  --z-sticky:   50;
+  --z-dropdown: 60;
+  --z-modal:    100;
+  --z-toast:    110;
+
+  /* Logo / brand motif */
+  --ribbon-skew: -18deg;
+  --ribbon-width: 8px;
+
+  /* Breakpoints (mobile-first) */
+  --bp-sm:  480px;
+  --bp-md:  768px;
+  --bp-lg:  1080px;
+  --bp-xl:  1280px;
+  --bp-2xl: 1440px;
+}
+
+/* Dark section overrides (applied via .section.dark or [data-theme="dark"]) */
+.section.dark,
+[data-theme="dark"] {
+  --color-bg:        var(--ink);
+  --color-tint:      var(--ink-2);
+  --color-text:      #c9ced9;
+  --color-muted:     #8a948e;
+  --color-line:      rgba(255,255,255,0.1);
+  --color-white:     #ffffff;
+  --shadow-1:        0 1px 2px rgba(0,0,0,0.2), 0 4px 8px -4px rgba(0,0,0,0.3);
+  --shadow-2:        0 4px 12px -4px rgba(0,0,0,0.3), 0 12px 24px -12px rgba(0,0,0,0.4);
+  --shadow-3:        0 12px 32px -12px rgba(0,0,0,0.4), 0 24px 48px -24px rgba(0,0,0,0.5);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro:  0ms;
+    --dur-ui:     0ms;
+    --dur-reveal: 0ms;
+    --dur-hero:   0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: more) {
+  :root {
+    --color-line:  var(--color-text);
+    --shadow-1:    0 0 0 1px var(--color-text);
+    --shadow-2:    0 0 0 2px var(--color-text);
+    --focus-ring:  var(--color-accent);
+  }
+}

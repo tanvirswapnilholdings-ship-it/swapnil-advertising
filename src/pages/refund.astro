@@ -1,0 +1,50 @@
+---
+// refund.astro — Refund Policy
+import PageLayout from '../layouts/Page.astro';
+
+const title = `Refund Policy — ${'Swapnil Advertising'}`;
+const description = `Swapnil Advertising Refund Policy: conditions for refunds on monthly packages and project fees.`;
+
+// Placeholder strings
+const PH = {
+  LAST_UPDATED_DATE: '{LAST_UPDATED_DATE}',
+};
+---
+
+<PageLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Legal</p>
+      <h1>Refund Policy</h1>
+      <p class="lead">Last updated: {PH.LAST_UPDATED_DATE}. This policy outlines when refunds are available for our services.</p>
+    </div>
+  </section>
+
+  <section class="section" id="legal">
+    <div class="wrap">
+      <div class="legal-content">
+        <div class="legal-notice">
+          <strong>SAMPLE NOTICE:</strong> This is placeholder text. Replace with legally reviewed refund policy before launch.
+        </div>
+
+        <h2>1. Monthly packages</h2>
+        <p>Monthly packages are billed in advance for the upcoming month. You may cancel anytime before the next billing date — no refund for the current month, but no further charges.</p>
+
+        <h2>2. Project-based work</h2>
+        <p>Project fees are typically structured as milestone payments. If you terminate a project mid-way, fees for completed milestones are non-refundable. Unstarted milestones will not be billed.</p>
+
+        <h2>3. Dissatisfaction with deliverables</h2>
+        <p>We include revision rounds in every scope. If deliverables don't meet agreed specifications after revisions, we'll work in good faith to resolve. Refunds for subjective dissatisfaction are not provided.</p>
+
+        <h2>4. Force majeure</h2>
+        <p>If we cannot deliver due to events beyond our control, we'll refund any prepaid amounts for undelivered work.</p>
+
+        <h2>5. Refund process</h2>
+        <p>Approved refunds are issued to the original payment method within 10 business days. Contact <a href="mailto:hello@swapniladvertising.com">hello@swapniladvertising.com</a> to request a refund.</p>
+
+        <h2>6. Exceptions</h2>
+        <p>No refunds for: domain/hosting renewals, third-party ad spend, stock media licenses, or work already delivered and approved.</p>
+      </div>
+    </div>
+  </section>
+</PageLayout>

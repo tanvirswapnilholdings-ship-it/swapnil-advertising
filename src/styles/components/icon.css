@@ -1,0 +1,62 @@
+/* ==========================================================================
+   ICON — Swapnil Advertising
+   Inline SVG icon system with consistent styling
+   ========================================================================== */
+
+.ico {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ico.fill { fill: currentColor; stroke: none; }
+
+/* Standard sizes */
+.ico-xs { width: 14px; height: 14px; stroke-width: 2.5; }
+.ico-sm { width: 18px; height: 18px; stroke-width: 2; }
+.ico-md { width: 22px; height: 22px; stroke-width: 2; }
+.ico-lg { width: 28px; height: 28px; stroke-width: 1.8; }
+.ico-xl { width: 36px; height: 36px; stroke-width: 1.7; }
+.ico-2xl { width: 48px; height: 48px; stroke-width: 1.5; }
+
+/* Chip/icon container */
+.ico-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--color-white);
+  background: var(--grad-green);
+}
+.ico-chip.orange { background: var(--grad-orange); }
+.ico-chip.teal { background: linear-gradient(135deg, var(--green-600), var(--green-400)); }
+
+/* Social icons */
+.ico-social {
+  width: 20px; height: 20px;
+  color: currentColor;
+  transition: color var(--dur-micro);
+}
+
+/* Arrow icons */
+.ico-arrow { display: inline-block; transition: transform var(--dur-ui) var(--ease-out); }
+.link-arrow:hover .ico-arrow { transform: translateX(3px); }
+
+/* Chevron */
+.ico-chevron {
+  width: 14px; height: 14px;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.has-sub.open .ico-chevron,
+.has-sub:hover .ico-chevron { transform: rotate(180deg); }
+
+/* Close icon */
+.ico-close { width: 22px; height: 22px; stroke-width: 2; }
+
+/* External link */
+.ico-external { width: 14px; height: 14px; margin-left: 2px; opacity: 0.7; }
+a:hover .ico-external { opacity: 1; }

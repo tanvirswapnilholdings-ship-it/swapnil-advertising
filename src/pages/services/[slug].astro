@@ -1,0 +1,129 @@
+---
+// [slug].astro — Service Detail Page
+import { getEntry } from 'astro:content';
+import { getSiteContent, getProcess } from '../../lib/site-content';
+import PageLayout from '../../layouts/Page.astro';
+
+// Generate static paths for all services
+export async function getStaticPaths() {
+  const { services } = await getSiteContent();
+  return services.map(svc => ({
+    params: { slug: svc.id },
+    props: { service: svc },
+  }));
+}
+
+const { service } = Astro.props;
+const [siteContent, process] = await Promise.all([
+  (async () => {
+    const { getSiteContent } = await import('../../lib/site-content');
+    return getSiteContent();
+  })(),
+  (async () => {
+    const { getProcess } = await import('../../lib/site-content');
+    return getProcess();
+  })(),
+]);
+
+const { brand, faqs } = siteContent;
+const title = `${service.name} — ${brand?.name || 'Swapnil Advertising'}`;
+const description = service.short;
+---
+
+<PageLayout title={title} description={description} darkTop={true}>
+  <section class="service-hero">
+    <div class="wrap">
+      <p class="eyebrow">Service</p>
+      <h1>{service.name}</h1>
+      <p class="lead">{service.short}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="service-detail">
+        <div class="service-content">
+          <section>
+            <h2>What's included</h2>
+            <ul class="service-checklist">
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></li>Strategy & planning for your goals</li>
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></li>Creative production (in-house)</li>
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></li>Monthly performance reporting</li>
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></li>Dedicated account manager</li>
+              <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></li>Unlimited revisions within scope</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Our process</h2>
+            <ol class="steps" style="grid-template-columns: repeat(4, 1fr);">
+              {process.map(step => (
+                <li class="reveal">
+                  <span class="step-n">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section>
+            <h2>Related work</h2>
+            <p class="muted">SAMPLE: Portfolio projects for this service will appear here.</p>
+          </section>
+
+          <section class="service-faq">
+            <h2>FAQ</h2>
+            {(faqs || []).map(faq => (
+              <details>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </section>
+        </div>
+
+        <aside class="service-aside">
+          <div style="margin-bottom: var(--space-6);">
+            <div class="price">
+              <span data-price-bdt="{PRICE_BDT}" data-price-usd="{PRICE_USD}"></span>
+              <sub>/month</sub>
+            </div>
+            <p class="muted sm">Contact us for exact pricing</p>
+          </div>
+          <a class="btn btn-primary btn-block" href={`/get-a-quote#plan=${service.id}`}>Get a quote</a>
+          <a class="btn btn-whatsapp btn-block" style="margin-top: var(--space-3);" href="https://wa.me/8801711924279" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Ready to start?</h2>
+      <p class="lead">Tell us about your project — we'll reply within one working day.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/get-a-quote">Get a free quote <svg class="ui ico ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-whatsapp btn-lg" href="https://wa.me/8801711924279" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<script>
+function getServiceIcon(id) {
+  const icons: Record<string, string> = {
+    'static-content-design': '<rect x="6" y="10" width="40" height="32" rx="4"/><circle cx="17" cy="20" r="3"/><path d="M9 38 L21 27 L29 34 L35 29 L44 37"/>',
+    'reels-motion-ai-video': '<rect x="14" y="5" width="30" height="54" rx="6"/><path d="M25 23 L37 32 L25 41 Z"/><path d="M24 51 h10"/>',
+    'seo-website-growth': '<circle cx="26" cy="26" r="17"/><path d="M38.5 38.5 L56 56"/><path d="M16 32 L22 25 L27 29 L35 20"/>',
+    'social-media-page-management': '<path d="M10 10 h32 a5 5 0 0 1 5 5 v18 a5 5 0 0 1 -5 5 H22 l-9 8 v-8 h-3 a5 5 0 0 1 -5 -5 V15 a5 5 0 0 1 5 -5 z"/><path d="M26 31 c-5 -3.5 -8 -6.5 -8 -9.5 a4 4 0 0 1 8 -1.5 a4 4 0 0 1 8 1.5 c0 3 -3 6 -8 9.5 z"/>',
+    'website-development': '<rect x="5" y="9" width="54" height="46" rx="5"/><path d="M5 20 h54"/><path d="M24 30 l-7 7 7 7"/><path d="M40 30 l7 7 -7 7"/>',
+    'facebook-ads-boosting': '<path d="M8 25 v14 h9 l22 11 V14 L17 25 z"/><path d="M17 39 l3 13 h7 l-3 -13"/>',
+    'marketing-strategy-brand-development': '<circle cx="28" cy="36" r="22"/><circle cx="28" cy="36" r="13"/><circle cx="28" cy="36" r="4"/>',
+    'photography-videography': '<path d="M6 20 h12 l5 -7 h18 l5 7 h12 v34 H6 z"/><circle cx="32" cy="36" r="11"/>',
+    'custom-software-development': '<rect x="5" y="9" width="54" height="46" rx="5"/><path d="M15 26 l9 7 -9 7"/><path d="M29 42 h14"/>'
+  };
+  return icons[id] || icons['static-content-design'];
+}
+</script>

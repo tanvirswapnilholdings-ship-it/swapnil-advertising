@@ -1,0 +1,47 @@
+---
+// Page.astro — Swapnil Advertising
+// Standard page wrapper with header, main, footer
+// darkTop: true for pages with dark hero backgrounds
+import BaseLayout from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  darkTop?: boolean;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  children: any;
+}
+
+const {
+  title,
+  description,
+  darkTop = false,
+  canonical,
+  ogImage,
+  noindex = false,
+  children,
+} = Astro.props;
+
+const siteUrl = 'https://swapnil-advertising.com';
+const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).toString();
+const fullOgImage = ogImage ? new URL(ogImage, siteUrl).toString() : `${siteUrl}/og.png`;
+const lang = Astro.url.pathname.startsWith('/bn') ? 'bn' : 'en';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang={lang}
+  darkTop={darkTop}
+  canonical={canonicalUrl}
+  ogImage={fullOgImage}
+  noindex={noindex}
+>
+  <Header slot="header" />
+  <main id="main" slot="main">{children}</main>
+  <Footer slot="footer" />
+</BaseLayout>

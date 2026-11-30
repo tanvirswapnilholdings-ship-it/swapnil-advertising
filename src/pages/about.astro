@@ -1,0 +1,134 @@
+---
+// about.astro — About Page
+import { getSiteContent, getProcess, getFAQs, getWhyUs } from '../lib/site-content';
+import PageLayout from '../layouts/Page.astro';
+
+const [siteContent, process, faqs, whyUs] = await Promise.all([
+  getSiteContent(),
+  getProcess(),
+  getFAQs(),
+  getWhyUs(),
+]);
+
+const { brand } = siteContent;
+const title = `About Us — ${brand?.name || 'Swapnil Advertising'}`;
+const description = `Learn about Swapnil Advertising: our story, values, team, and how we help brands grow through integrated digital marketing.`;
+
+// Placeholder strings (output as literal text)
+const PH = {
+  FOUNDING_YEAR: '{FOUNDING_YEAR}',
+  TEAM_COUNT: '{TEAM_COUNT}',
+  PROJECTS_COUNT: '{PROJECTS_COUNT}',
+  CLIENTS_COUNT: '{CLIENTS_COUNT}',
+};
+---
+
+<PageLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">About us</p>
+      <h1>Advertising that earns its place in your budget</h1>
+      <p class="lead">We're a digital marketing agency in Dhaka, serving brands in Bangladesh and worldwide. Strategy, creative, media, and technology — one team, measurable results.</p>
+    </div>
+  </section>
+
+  <section class="section" id="story">
+    <div class="wrap">
+      <div class="about-story reveal">
+        <h2>Our story</h2>
+        <p class="lead">SAMPLE: Founded in {PH.FOUNDING_YEAR}, Swapnil Advertising started with a simple belief: great advertising shouldn't be a guessing game. Every taka spent should be measurable, every creative decision should serve a business goal.</p>
+        <p>Today, we're a team of {PH.TEAM_COUNT} strategists, designers, writers, developers, and media buyers working with clients across technology, fashion, FMCG, real estate, education, and healthcare. We've delivered {PH.PROJECTS_COUNT}+ projects for {PH.CLIENTS_COUNT}+ clients.</p>
+        <p>Our approach is integrated: strategy informs creative, creative powers media, media generates data, data refines strategy. One team, one rhythm, accountable results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="values">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="eyebrow">Our values</p>
+        <h2>How we work</h2>
+      </div>
+      <div class="about-values">
+        <article class="value-card reveal">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h3>Clarity over cleverness</h3>
+          <p>We speak plainly. Jargon hides; clarity sells.</p>
+        </article>
+        <article class="value-card reveal">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          <h3>Results over vanity</h3>
+          <p>Likes don't pay salaries. Revenue does.</p>
+        </article>
+        <article class="value-card reveal">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <h3>Partnership over vendor</h3>
+          <p>We're not an agency you manage. We're a team you trust.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="eyebrow">Our team</p>
+        <h2>The people behind the work</h2>
+        <p class="lead">SAMPLE: A multidisciplinary team of strategists, creatives, and technologists.</p>
+      </div>
+      <div class="team-grid">
+        <article class="team-card reveal">
+          <div class="team-photo"><div style="width:100%;height:100%;background:var(--grad-brand)"></div></div>
+          <h3 class="team-name">SAMPLE: Founder & CEO</h3>
+          <p class="team-role">Strategy & Growth</p>
+        </article>
+        <article class="team-card reveal">
+          <div class="team-photo"><div style="width:100%;height:100%;background:var(--grad-orange)"></div></div>
+          <h3 class="team-name">SAMPLE: Creative Director</h3>
+          <p class="team-role">Design & Motion</p>
+        </article>
+        <article class="team-card reveal">
+          <div class="team-photo"><div style="width:100%;height:100%;background:linear-gradient(135deg,#5b4bc4,var(--orange-500))"></div></div>
+          <h3 class="team-name">SAMPLE: Tech Lead</h3>
+          <p class="team-role">Web & Software</p>
+        </article>
+        <article class="team-card reveal">
+          <div class="team-photo"><div style="width:100%;height:100%;background:var(--green-600)"></div></div>
+          <h3 class="team-name">SAMPLE: Media Director</h3>
+          <p class="team-role">Ads & Analytics</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section dark" id="process">
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="eyebrow">How we work</p>
+        <h2>Four steps to results</h2>
+      </div>
+      <ol class="steps">
+        {process.map(step => (
+          <li class="reveal">
+            <span class="step-n">{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Want to work together?</h2>
+      <p class="lead">Tell us about your project — we'll reply within one working day.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/get-a-quote">Get a free quote <svg class="ui ico ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-whatsapp btn-lg" href="https://wa.me/8801711924279" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>

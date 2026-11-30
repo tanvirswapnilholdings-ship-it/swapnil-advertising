@@ -1,0 +1,127 @@
+---
+// pricing.astro — Pricing with Currency Toggle
+import { getSiteContent, getPackages } from '../lib/site-content';
+import PageLayout from '../layouts/Page.astro';
+
+const [siteContent, packages] = await Promise.all([
+  getSiteContent(),
+  getPackages(),
+]);
+
+const { brand } = siteContent;
+const title = `Pricing — ${brand?.name || 'Swapnil Advertising'}`;
+const description = `Simple monthly packages for SEO, Social Media Management, and Content & Creative. Pay in BDT (bKash, Nagad, cards) or USD. Cancel anytime.`;
+---
+
+<PageLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Simple packages, clear prices</p>
+      <h1>Choose the plan that fits your stage</h1>
+      <p class="lead">Monthly packages, cancel anytime. Pay in BDT (bKash, Nagad, cards) or USD.</p>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <!-- Currency Toggle -->
+      <div class="currency-toggle" style="justify-content: center; margin-bottom: var(--space-8);">
+        <button class="btn" data-currency-toggle data-currency="BDT" aria-pressed="true">৳ BDT</button>
+        <button class="btn" data-currency-toggle data-currency="USD" aria-pressed="false">$ USD</button>
+      </div>
+
+      <!-- SEO Packages -->
+      <section class="pricing-category" id="seo">
+        <h2>Search Engine Optimization (SEO)</h2>
+        <div class="pricing-grid">
+          {(packages?.seo?.plans || []).map(plan => (
+            <article class={`pricing-card ${plan.featured ? 'featured' : ''} reveal`}>
+              <header class="pricing-header">
+                <h3 class="pricing-name">{plan.name}</h3>
+                <div class="pricing-price">
+                  <span class="amount" data-price-bdt={plan.priceBdt} data-price-usd={plan.priceUsd}></span>
+                  <span class="period">/mo</span>
+                </div>
+              </header>
+              <ul class="pricing-features">
+                {plan.features.map(f => (
+                  <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{f}</li>
+                ))}
+              </ul>
+              <a class="btn btn-primary btn-block pricing-cta" href={`/get-a-quote#plan=${plan.id}`}>Get this plan</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- SMM Packages -->
+      <section class="pricing-category" id="smm">
+        <h2>Social Media Management</h2>
+        <div class="pricing-grid">
+          {(packages?.smm?.plans || []).map(plan => (
+            <article class={`pricing-card ${plan.featured ? 'featured' : ''} reveal`}>
+              <header class="pricing-header">
+                <h3 class="pricing-name">{plan.name}</h3>
+                <div class="pricing-price">
+                  <span class="amount" data-price-bdt={plan.priceBdt} data-price-usd={plan.priceUsd}></span>
+                  <span class="period">/mo</span>
+                </div>
+              </header>
+              <ul class="pricing-features">
+                {plan.features.map(f => (
+                  <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{f}</li>
+                ))}
+              </ul>
+              <a class="btn btn-primary btn-block pricing-cta" href={`/get-a-quote#plan=${plan.id}`}>Get this plan</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Content Packages -->
+      <section class="pricing-category" id="content">
+        <h2>Content & Creative</h2>
+        <div class="pricing-grid">
+          {(packages?.content?.plans || []).map(plan => (
+            <article class={`pricing-card ${plan.featured ? 'featured' : ''} reveal`}>
+              <header class="pricing-header">
+                <h3 class="pricing-name">{plan.name}</h3>
+                <div class="pricing-price">
+                  <span class="amount" data-price-bdt={plan.priceBdt} data-price-usd={plan.priceUsd}></span>
+                  <span class="period">/mo</span>
+                </div>
+              </header>
+              <ul class="pricing-features">
+                {plan.features.map(f => (
+                  <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{f}</li>
+                ))}
+              </ul>
+              <a class="btn btn-primary btn-block pricing-cta" href={`/get-a-quote#plan=${plan.id}`}>Get this plan</a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Custom Package -->
+      <div class="custom-package">
+        <div>
+          <h3>Need a custom package?</h3>
+          <p class="lead">Tell us what you need — we'll build a plan around your goals and budget.</p>
+        </div>
+        <a class="btn btn-accent btn-lg" href="/get-a-quote">Get a custom quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Still have questions?</h2>
+      <p class="lead">We're happy to walk you through the options.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/get-a-quote">Get a free quote <svg class="ui ico ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-whatsapp btn-lg" href="https://wa.me/8801711924279" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>

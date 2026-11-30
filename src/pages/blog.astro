@@ -1,0 +1,105 @@
+---
+// blog.astro — Blog Index
+import PageLayout from '../layouts/Page.astro';
+
+const title = `Blog — ${'Swapnil Advertising'}`;
+const description = `Ideas, playbooks, and perspectives on digital marketing, branding, SEO, social media, and creative strategy.`;
+---
+
+<PageLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">From the blog</p>
+      <h1>Ideas, playbooks, and perspectives</h1>
+      <p class="lead">SAMPLE: Articles on strategy, creative, SEO, social media, and more. Written by our team.</p>
+    </div>
+  </section>
+
+  <section class="section" id="blog">
+    <div class="wrap">
+      <div class="pf-filter" role="group" aria-label="Filter articles by category" style="margin-bottom: var(--space-8);">
+        <button class="chip on" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" data-filter="strategy" aria-pressed="false">Strategy</button>
+        <button class="chip" data-filter="seo" aria-pressed="false">SEO</button>
+        <button class="chip" data-filter="social" aria-pressed="false">Social Media</button>
+        <button class="chip" data-filter="ads" aria-pressed="false">Ads</button>
+        <button class="chip" data-filter="creative" aria-pressed="false">Creative</button>
+      </div>
+
+      <div class="post-grid" id="post-grid">
+        <article class="post-card reveal" data-cat="strategy">
+          <div class="post-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 17H20"/><path d="M6.5 12H20"/><path d="M6.5 7H20"/></svg></div></div>
+          <div class="post-body">
+            <div class="post-meta"><span class="post-category">Strategy</span><span class="post-date">SAMPLE: 15 Jan 2025</span><span class="post-read-time">5 min read</span></div>
+            <h3>SAMPLE: How to plan a month of content in one afternoon</h3>
+            <p>A simple content-pillar method to plan posts, reels and offers for the whole month.</p>
+          </div>
+          <footer class="post-footer">
+            <div class="post-author"><div style="width:32px;height:32px;border-radius:50%;background:var(--grad-brand)"></div><span>SAMPLE: Author Name</span></div>
+            <div class="post-share"><button aria-label="Share"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>
+          </footer>
+        </article>
+
+        <article class="post-card reveal" data-cat="seo">
+          <div class="post-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 17H20"/><path d="M6.5 12H20"/><path d="M6.5 7H20"/></svg></div></div>
+          <div class="post-body">
+            <div class="post-meta"><span class="post-category">SEO</span><span class="post-date">SAMPLE: 10 Jan 2025</span><span class="post-read-time">4 min read</span></div>
+            <h3>SAMPLE: Local SEO in Bangladesh: get on Google Maps</h3>
+            <p>A practical checklist to set up and grow your Google Business Profile.</p>
+          </div>
+          <footer class="post-footer">
+            <div class="post-author"><div style="width:32px;height:32px;border-radius:50%;background:var(--grad-orange)"></div><span>SAMPLE: Author Name</span></div>
+            <div class="post-share"><button aria-label="Share"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>
+          </footer>
+        </article>
+
+        <article class="post-card reveal" data-cat="ads">
+          <div class="post-img"><div class="pf-ph"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 17H20"/><path d="M6.5 12H20"/><path d="M6.5 7H20"/></svg></div></div>
+          <div class="post-body">
+            <div class="post-meta"><span class="post-category">Ads</span><span class="post-date">SAMPLE: 5 Jan 2025</span><span class="post-read-time">3 min read</span></div>
+            <h3>SAMPLE: Boost button or Ads Manager: which to use?</h3>
+            <p>When boosting a post is enough — and when you need a proper Ads Manager campaign.</p>
+          </div>
+          <footer class="post-footer">
+            <div class="post-author"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#5b4bc4,var(--orange-500))"></div><span>SAMPLE: Author Name</span></div>
+            <div class="post-share"><button aria-label="Share"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Want more insights?</h2>
+      <p class="lead">Subscribe to our newsletter for monthly strategy doses.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/get-a-quote">Get a free quote <svg class="ui ico ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-whatsapp btn-lg" href="https://wa.me/8801711924279" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const chips = document.querySelectorAll('.pf-filter .chip');
+  const items = document.querySelectorAll('#post-grid .post-card');
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const filter = chip.dataset.filter;
+      chips.forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+      chip.classList.add('on');
+      chip.setAttribute('aria-pressed', 'true');
+
+      items.forEach(item => {
+        const cat = item.dataset.cat;
+        const show = filter === 'all' || cat === filter;
+        item.style.display = show ? 'block' : 'none';
+      });
+    });
+  });
+});
+</script>

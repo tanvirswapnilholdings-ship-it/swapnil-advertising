@@ -1,0 +1,16 @@
+/* ==========================================================================
+   PRICING PAGE — Swapnil Advertising
+   ========================================================================== */
+
+#pricing .currency-toggle { margin-bottom: var(--space-8); justify-content: center; }
+#pricing .pricing-category { margin-bottom: var(--space-10); }
+#pricing .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 1080px) {
+  #pricing .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  #pricing .pricing-card:nth-child(3) { grid-column: 1 / -1; max-width: 520px; margin-inline: auto; }
+}
+@media (max-width: 768px) {
+  #pricing .pricing-grid { grid-template-columns: 1fr; }
+  #pricing .pricing-card:nth-child(3) { max-width: none; }
+}

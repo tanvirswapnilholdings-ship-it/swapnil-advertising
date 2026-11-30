@@ -1,0 +1,68 @@
+/* ==========================================================================
+   MARQUEE — Swapnil Advertising
+   Infinite scrolling marquees for logos and keywords
+   ========================================================================== */
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-in {
+  display: flex;
+  gap: var(--space-10);
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-in,
+.marquee:focus-within .marquee-in {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Client logos */
+.marquee-client {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--step-1);
+  color: var(--color-muted);
+  white-space: nowrap;
+  opacity: 0.7;
+  transition: opacity var(--dur-micro), color var(--dur-micro);
+}
+.marquee-client:hover { opacity: 1; color: var(--color-primary); }
+.marquee-client img { height: 40px; width: auto; filter: grayscale(1); transition: filter var(--dur-micro); }
+.marquee-client:hover img { filter: none; }
+
+/* Service keywords (large outlined type) */
+.marquee-keywords {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-6) 0;
+}
+.marquee-keywords .marquee-in {
+  gap: var(--space-12);
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: clamp(3rem, 6vw, 7rem);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-line);
+  text-stroke: 1px var(--color-line);
+  letter-spacing: -0.02em;
+}
+.marquee-keywords.reverse .marquee-in {
+  animation-direction: reverse;
+  animation-delay: -20s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-in { animation: none !important; }
+}

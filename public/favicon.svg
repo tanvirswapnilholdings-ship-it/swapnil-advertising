@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+  <!-- Green ribbon -->
+  <path d="M10,30 Q30,15 50,25 Q70,35 90,25" fill="none" stroke="#008048" stroke-width="10" stroke-linecap="round"/>
+  <!-- Orange ribbon -->
+  <path d="M90,75 Q70,85 50,75 Q30,65 10,75" fill="none" stroke="#f07020" stroke-width="10" stroke-linecap="round"/>
+</svg>

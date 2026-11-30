@@ -1,0 +1,156 @@
+---
+// Base.astro — Swapnil Advertising
+// Root layout with full SEO head, structured data, font preloads, CSP-ready
+// lang: 'en' | 'bn' (default 'en')
+// darkTop: boolean (hero has dark background, header starts transparent)
+// canonical: override canonical URL
+// ogImage: override OG image
+// noindex: boolean
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'en' | 'bn';
+  darkTop?: boolean;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  children: any;
+}
+
+const {
+  title,
+  description,
+  lang = 'en',
+  darkTop = false,
+  canonical,
+  ogImage = '/og.png',
+  noindex = false,
+  children,
+} = Astro.props;
+
+const siteUrl = 'https://swapnil-advertising.com';
+const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).toString();
+const fullOgImage = new URL(ogImage, siteUrl).toString();
+
+const ga4Id = import.meta.env.GA4_ID || '';
+const metaPixelId = import.meta.env.META_PIXEL_ID || '';
+const cfAnalyticsToken = import.meta.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN || '';
+
+const jsonLdOrg = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${siteUrl}#org`,
+  name: 'Swapnil Advertising',
+  url: siteUrl,
+  logo: `${siteUrl}/brand/lockup.svg`,
+  image: fullOgImage,
+  email: 'hello@swapniladvertising.com',
+  telephone: '+880 1711 924 279',
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'Level 2, House 783, Avenue 3',
+      addressLocality: 'Mirpur DOHS, Dhaka 1216',
+      addressCountry: 'BD',
+      name: 'Bangladesh'
+    }
+  ],
+  sameAs: [
+    'https://www.facebook.com/SwapnilAdvertising',
+    'https://www.instagram.com/swapniladvertising',
+    'https://www.linkedin.com/company/swapniladvertising',
+    'https://www.youtube.com/@swapniladvertising'
+  ]
+};
+
+const jsonLdWebSite = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Swapnil Advertising',
+  url: siteUrl,
+  inLanguage: lang
+};
+---
+
+<!doctype html>
+<html lang={lang} class={`lang-${lang}`}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+
+  <link rel="canonical" href={canonicalUrl}>
+  <link rel="alternate" hreflang="en" href={new URL(Astro.url.pathname, 'https://swapnil-advertising.com').toString()}>
+  <link rel="alternate" hreflang="bn" href={new URL(Astro.url.pathname, 'https://swapnil-advertising.com/bn').toString()}>
+  <link rel="alternate" hreflang="x-default" href={new URL(Astro.url.pathname, 'https://swapnil-advertising.com').toString()}>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Swapnil Advertising">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:image" content={fullOgImage}>
+  <meta property="og:locale" content={lang === 'bn' ? 'bn_BD' : 'en_US'}>
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={fullOgImage}>
+
+  <meta name="theme-color" content="#008048">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- Font preloads (above-the-fold weights only) -->
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/global.css">
+
+  <!-- JSON-LD structured data -->
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLdOrg)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLdWebSite)}></script>
+
+  <!-- Analytics — loaded after first interaction (see analytics.ts) -->
+  {ga4Id && `
+    <script async src="https://www.googletagmanager.com/gtag/js?id=${ga4Id}"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga4Id}');</script>
+  `}
+  {metaPixelId && `
+    <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');</script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1"></noscript>
+  `}
+  {cfAnalyticsToken && `
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${cfAnalyticsToken}"}'></script>
+  `}
+
+  {noindex && '<meta name="robots" content="noindex, nofollow">'}
+
+  <!-- View Transitions (progressive enhancement) -->
+  <meta name="view-transition" content="same-origin">
+  <style>
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; }
+  </style>
+
+  <script is:inline>
+    // Mark HTML as JS-enabled for progressive enhancement
+    document.documentElement.classList.add('js');
+    // Store lang for other scripts
+    document.documentElement.dataset.lang = '{lang}';
+  </script>
+</head>
+<body class={darkTop ? 'dark-top' : ''}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <slot name="header" />
+  <main id="main" slot="main">{children}</main>
+  <slot name="footer" />
+  <script type="module" src="/scripts/main.ts"></script>
+</body>
+</html>

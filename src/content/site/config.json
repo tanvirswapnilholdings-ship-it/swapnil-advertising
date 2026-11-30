@@ -1,0 +1,270 @@
+{
+  "brand": {
+    "name": "Swapnil Advertising",
+    "tagline": "Advertising that earns its place in your budget.",
+    "descriptor": "advertising"
+  },
+  "contact": {
+    "email": "hello@swapniladvertising.com",
+    "phone": "+880 1711 924 279",
+    "whatsapp": "https://wa.me/8801711924279",
+    "address": {
+      "street": "Level 2, House 783, Avenue 3",
+      "area": "Mirpur DOHS",
+      "city": "Dhaka 1216",
+      "country": "Bangladesh"
+    },
+    "hours": "Sat – Thu, 10:00 AM – 7:00 PM"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/SwapnilAdvertising",
+    "instagram": "https://www.instagram.com/swapniladvertising",
+    "linkedin": "https://www.linkedin.com/company/swapniladvertising",
+    "youtube": "https://www.youtube.com/@swapniladvertising"
+  },
+  "services": [
+    {
+      "id": "static-content-design",
+      "name": "Static Content Design",
+      "short": "Scroll-stopping social posts, banners, carousels and ad creatives in your brand style.",
+      "icon": "content-design"
+    },
+    {
+      "id": "reels-motion-ai-video",
+      "name": "Reels, Motion Graphics & AI Video",
+      "short": "Short-form video, motion graphics and AI-powered video content that grabs attention fast.",
+      "icon": "reels-video"
+    },
+    {
+      "id": "seo-website-growth",
+      "name": "SEO & Website Growth",
+      "short": "Rank higher on Google, get found by the right customers and grow organic traffic.",
+      "icon": "seo"
+    },
+    {
+      "id": "social-media-page-management",
+      "name": "Social Media Page Management",
+      "short": "Consistent posting, community replies and growth for Facebook, Instagram, LinkedIn and TikTok.",
+      "icon": "social-media"
+    },
+    {
+      "id": "website-development",
+      "name": "Website Development",
+      "short": "Fast, modern, mobile-first websites and online stores built to convert visitors into customers.",
+      "icon": "website"
+    },
+    {
+      "id": "facebook-ads-boosting",
+      "name": "Facebook/Meta Ads & Boosting",
+      "short": "Targeted Facebook and Instagram campaigns that reach the right people at the right cost.",
+      "icon": "meta-ads"
+    },
+    {
+      "id": "marketing-strategy-brand-development",
+      "name": "Marketing Strategy & Brand Development",
+      "short": "A clear marketing plan and a brand identity people remember.",
+      "icon": "strategy"
+    },
+    {
+      "id": "photography-videography",
+      "name": "Photography & Videography",
+      "short": "Professional product, food, fashion and corporate shoots for your brand.",
+      "icon": "photo-video"
+    },
+    {
+      "id": "custom-software-development",
+      "name": "Custom Software Development",
+      "short": "Web apps, dashboards and business software built around how your team works.",
+      "icon": "software"
+    }
+  ],
+  "packages": {
+    "seo": {
+      "name": "SEO & Website Growth",
+      "plans": [
+        {
+          "id": "basic",
+          "name": "Basic",
+          "priceBdt": 25000,
+          "priceUsd": 220,
+          "featured": false,
+          "features": [
+            "SEO audit & competitor analysis",
+            "On-page optimization (10 pages)",
+            "Technical SEO fixes",
+            "Keyword research (15 keywords)",
+            "Monthly ranking report"
+          ]
+        },
+        {
+          "id": "advance",
+          "name": "Advance",
+          "priceBdt": 50000,
+          "priceUsd": 420,
+          "featured": true,
+          "features": [
+            "Everything in Basic",
+            "On-page optimization (30 pages)",
+            "Content strategy & optimization",
+            "Link building (5 quality links/mo)",
+            "Keyword research (40 keywords)",
+            "Bi-weekly ranking updates",
+            "Competitor gap analysis"
+          ]
+        },
+        {
+          "id": "premium",
+          "name": "Premium",
+          "priceBdt": 85000,
+          "priceUsd": 720,
+          "featured": false,
+          "features": [
+            "Everything in Advance",
+            "On-page optimization (unlimited)",
+            "Advanced technical SEO",
+            "Link building (15 quality links/mo)",
+            "Keyword research (100 keywords)",
+            "Weekly ranking updates",
+            "Dedicated SEO strategist",
+            "Quarterly strategy review"
+          ]
+        }
+      ]
+    },
+    "smm": {
+      "name": "Social Media Management",
+      "plans": [
+        {
+          "id": "basic",
+          "name": "Basic",
+          "priceBdt": 30000,
+          "priceUsd": 260,
+          "featured": false,
+          "features": [
+            "2 platforms (FB + IG)",
+            "12 posts/month + 4 stories",
+            "Community management (Mon-Fri)",
+            "Monthly analytics report",
+            "Hashtag research"
+          ]
+        },
+        {
+          "id": "advance",
+          "name": "Advance",
+          "priceBdt": 55000,
+          "priceUsd": 470,
+          "featured": true,
+          "features": [
+            "3 platforms (FB + IG + LI)",
+            "20 posts/month + 8 stories + 4 reels",
+            "Community management (7 days)",
+            "Bi-weekly analytics + insights",
+            "Influencer outreach (2/mo)",
+            "Crisis management protocol"
+          ]
+        },
+        {
+          "id": "premium",
+          "name": "Premium",
+          "priceBdt": 95000,
+          "priceUsd": 820,
+          "featured": false,
+          "features": [
+            "All platforms + TikTok",
+            "30 posts/month + 12 stories + 8 reels",
+            "Dedicated community manager",
+            "Weekly analytics + strategy calls",
+            "Influencer campaigns (4/mo)",
+            "Paid ad management (budget separate)",
+            "Quarterly brand audit"
+          ]
+        }
+      ]
+    },
+    "content": {
+      "name": "Content & Creative",
+      "plans": [
+        {
+          "id": "basic",
+          "name": "Basic",
+          "priceBdt": 28000,
+          "priceUsd": 240,
+          "featured": false,
+          "features": [
+            "8 static designs/month",
+            "2 motion graphics/month",
+            "Brand style guide adherence",
+            "2 revision rounds",
+            "Source files included"
+          ]
+        },
+        {
+          "id": "advance",
+          "name": "Advance",
+          "priceBdt": 52000,
+          "priceUsd": 440,
+          "featured": true,
+          "features": [
+            "15 static designs/month",
+            "5 motion graphics/month",
+            "2 AI video clips/month",
+            "3 revision rounds",
+            "Priority turnaround (48h)",
+            "Animation library access"
+          ]
+        },
+        {
+          "id": "premium",
+          "name": "Premium",
+          "priceBdt": 90000,
+          "priceUsd": 770,
+          "featured": false,
+          "features": [
+            "Unlimited static designs",
+            "10 motion graphics/month",
+            "5 AI video clips/month",
+            "Unlimited revisions",
+            "24h express turnaround",
+            "Dedicated creative director",
+            "Custom illustration included"
+          ]
+        }
+      ]
+    }
+  },
+  "process": [
+    { "number": "01", "title": "Discover", "description": "We learn your business, audience, and goals through workshops and research." },
+    { "number": "02", "title": "Plan", "description": "A clear strategy, content calendar, and budget — approved before we start." },
+    { "number": "03", "title": "Create & Launch", "description": "Design, video, ads, and web — produced in-house, reviewed with you, then live." },
+    { "number": "04", "title": "Measure & Grow", "description": "Monthly reports, transparent metrics, and continuous optimization." }
+  ],
+  "trustPoints": [
+    "Monthly packages, cancel anytime",
+    "Pay in BDT (bKash, Nagad, cards) or USD",
+    "Dedicated account manager"
+  ],
+  "stats": [
+    { "label": "Clients served", "value": "{{CLIENTS_COUNT}}" },
+    { "label": "Projects delivered", "value": "{{PROJECTS_COUNT}}" },
+    { "label": "Team members", "value": "{{TEAM_COUNT}}" },
+    { "label": "Years in market", "value": "{{YEARS_COUNT}}" }
+  ],
+  "faqs": [
+    {
+      "question": "How long does a typical project take?",
+      "answer": "Timeline varies by scope. A brand identity takes 3–4 weeks; a website 6–10 weeks; ongoing marketing is month-to-month. We agree on milestones upfront."
+    },
+    {
+      "question": "Do you work with businesses outside Bangladesh?",
+      "answer": "Yes. We serve clients globally with the same team, tools, and time-zone overlap. Payments accepted in USD via card or wire."
+    },
+    {
+      "question": "What if I need to change the scope mid-project?",
+      "answer": "We use a change-request process: you describe the change, we estimate effort and cost impact, you approve, then we proceed. No surprise invoices."
+    },
+    {
+      "question": "How do you measure results?",
+      "answer": "Every engagement has agreed KPIs (traffic, leads, ROAS, rankings, engagement). You get a live dashboard and a monthly PDF report in plain language."
+    }
+  ]
+}

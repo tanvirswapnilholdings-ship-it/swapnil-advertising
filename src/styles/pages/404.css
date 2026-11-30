@@ -1,0 +1,41 @@
+/* ==========================================================================
+   404 PAGE — Swapnil Advertising
+   ========================================================================== */
+
+#not-found {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-9) 0;
+  text-align: center;
+}
+
+.not-found { max-width: 480px; }
+.not-found .code {
+  font: var(--fw-extrabold) clamp(8rem, 20vw, 16rem) / 1 var(--font-display);
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+  margin-bottom: var(--space-4);
+}
+.not-found h1 { font-size: var(--step-3); margin-bottom: var(--space-3); }
+.not-found .lead { margin-bottom: var(--space-6); }
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.not-found-symbol {
+  width: 120px; height: 120px;
+  margin: 0 auto var(--space-6);
+  animation: symbol-bob 7s ease-in-out infinite;
+}
+.not-found-symbol path { fill: var(--color-primary); }
+.not-found-symbol .orange path { fill: var(--color-accent); }

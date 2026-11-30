@@ -1,0 +1,22 @@
+/* ==========================================================================
+   SERVICES PAGES — Swapnil Advertising
+   ========================================================================== */
+
+#services .svc-grid { grid-template-columns: repeat(3, 1fr); }
+
+.service-hero {
+  position: relative;
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: calc(var(--section-padding-y) + 76px) 0 var(--section-padding-y);
+  overflow: hidden;
+}
+
+.service-detail { padding-top: var(--space-9); }
+
+@media (max-width: 1080px) {
+  #services .svc-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  #services .svc-grid { grid-template-columns: 1fr; }
+}
