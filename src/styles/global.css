@@ -4,6 +4,7 @@
    ========================================================================== */
 
 @import './tokens.css';
+@import './fonts.css';
 @import './base.css';
 
 /* Component styles will be imported here as they're created */

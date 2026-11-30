@@ -10,6 +10,10 @@
   isolation: isolate;
 }
 
+.dark-top main { margin-top: -76px; }
+.dark-top .hero { padding-top: calc(var(--section-padding-y) + 76px); }
+.dark-top .page-hero { padding-top: calc(var(--section-padding-y) + 76px); }
+
 .hero-bg {
   position: absolute;
   inset: 0;
@@ -60,6 +64,7 @@
   line-height: 1.08;
   margin-bottom: var(--space-4);
   max-width: 720px;
+  color: var(--color-white);
 }
 .lang-bn .hero h1 { line-height: 1.25; }
 
@@ -105,6 +110,7 @@
   font-size: var(--step-4);
   max-width: 860px;
   margin-bottom: var(--space-3);
+  color: var(--color-white);
 }
 
 .page-hero .lead { margin-bottom: 0; }
