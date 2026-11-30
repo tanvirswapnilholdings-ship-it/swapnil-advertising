@@ -11,7 +11,7 @@ const site = defineCollection({
     contact: z.object({
       email: z.string().email(),
       phone: z.string(),
-      whatsapp: z.string().url(),
+      whatsapp: z.string().url().optional().or(z.string().startsWith('{{')),
       address: z.object({
         street: z.string(),
         area: z.string(),
@@ -21,10 +21,10 @@ const site = defineCollection({
       hours: z.string(),
     }),
     social: z.object({
-      facebook: z.string().url(),
-      instagram: z.string().url(),
-      linkedin: z.string().url(),
-      youtube: z.string().url(),
+      facebook: z.string().url().optional().or(z.string().startsWith('{{')),
+      instagram: z.string().url().optional().or(z.string().startsWith('{{')),
+      linkedin: z.string().url().optional().or(z.string().startsWith('{{')),
+      youtube: z.string().url().optional().or(z.string().startsWith('{{')),
     }),
     services: z.array(z.object({
       id: z.string(),

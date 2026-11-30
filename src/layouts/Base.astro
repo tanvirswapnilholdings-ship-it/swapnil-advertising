@@ -44,21 +44,21 @@ const jsonLdOrg = {
   logo: `${siteUrl}/brand/lockup.svg`,
   image: fullOgImage,
   email: 'hello@swapniladvertising.com',
-  telephone: '+880 1711 924 279',
+  telephone: '{{PHONE_NUMBER}}',
   address: [
     {
       '@type': 'PostalAddress',
-      streetAddress: 'Level 2, House 783, Avenue 3',
-      addressLocality: 'Mirpur DOHS, Dhaka 1216',
-      addressCountry: 'BD',
-      name: 'Bangladesh'
+      streetAddress: '{{ADDRESS_STREET}}',
+      addressLocality: '{{ADDRESS_AREA}}, {{ADDRESS_CITY}}',
+      addressCountry: '{{ADDRESS_COUNTRY}}',
+      name: '{{ADDRESS_COUNTRY}}'
     }
   ],
   sameAs: [
-    'https://www.facebook.com/SwapnilAdvertising',
-    'https://www.instagram.com/swapniladvertising',
-    'https://www.linkedin.com/company/swapniladvertising',
-    'https://www.youtube.com/@swapniladvertising'
+    '{{FACEBOOK_URL}}',
+    '{{INSTAGRAM_URL}}',
+    '{{LINKEDIN_URL}}',
+    '{{YOUTUBE_URL}}'
   ]
 };
 

@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects (one rule per line; comments only on their own line)
+/index.html  /  301
+/home.html  /  301
+/services/reels-motion-graphics-ai-video  /services/reels-motion-ai-video  301
