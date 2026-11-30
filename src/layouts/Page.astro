@@ -42,6 +42,6 @@ const lang = Astro.url.pathname.startsWith('/bn') ? 'bn' : 'en';
   noindex={noindex}
 >
   <Header slot="header" />
-  <main id="main" slot="main">{children}</main>
+  <slot name="main">{children}</slot>
   <Footer slot="footer" />
 </BaseLayout>
