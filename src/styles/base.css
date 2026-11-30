@@ -183,7 +183,7 @@
     font-size: var(--step-0);
     font-weight: var(--fw-semibold);
     line-height: 1;
-    padding: 0.95em 1.5em;
+    padding: 1em 1.75em;
     border-radius: var(--radius-full);
     border: 2px solid transparent;
     cursor: pointer;
