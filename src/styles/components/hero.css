@@ -8,11 +8,28 @@
   color: var(--color-white);
   padding: calc(var(--section-padding-y) + 76px) 0 var(--section-padding-y);
   isolation: isolate;
+  min-height: min(100svh, 820px);
 }
 
 .dark-top main { margin-top: -76px; }
 .dark-top .hero { padding-top: calc(var(--section-padding-y) + 76px); }
 .dark-top .page-hero { padding-top: calc(var(--section-padding-y) + 76px); }
+
+/* Dark-top mobile nav styles */
+@media (max-width: 1080px) {
+  .dark-top .site-header:not(.scrolled) .nav ul a,
+  .dark-top .site-header:not(.scrolled) .lang { color: rgba(255,255,255,0.9); }
+  .dark-top .site-header:not(.scrolled) .nav ul a:hover,
+  .dark-top .site-header:not(.scrolled) .lang:hover {
+    background: rgba(255,255,255,0.08);
+    color: var(--color-white);
+  }
+  .dark-top .site-header:not(.scrolled) .nav ul a[aria-current] {
+    color: var(--color-white);
+    background: rgba(255,255,255,0.1);
+  }
+  .dark-top .site-header:not(.scrolled) .nav-toggle { color: var(--color-white); }
+}
 
 .hero-bg {
   position: absolute;
