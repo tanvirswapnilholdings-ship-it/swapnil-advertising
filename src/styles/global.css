@@ -29,6 +29,7 @@
 
 /* Page-specific styles */
 @import './pages/home.css';
+@import './pages/home-v2.css';
 @import './pages/services.css';
 @import './pages/portfolio.css';
 @import './pages/pricing.css';
