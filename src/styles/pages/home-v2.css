@@ -384,3 +384,13 @@
   .hx-ch-bar i { animation: none !important; transform: none; }
   .hx-console { transform: none !important; }
 }
+
+/* Pricing tabs must fit a phone: one scrollable row, no wrapping */
+@media (max-width: 680px) {
+  .hx-tablist { display: flex; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .hx-tablist::-webkit-scrollbar { display: none; }
+  .hx-tablist label { flex: 0 0 auto; white-space: nowrap; padding: 10px 16px; font-size: 0.875rem; }
+}
+/* Links on dark homepage sections (base.css only whitens .link-arrow inside .section.dark) */
+.hx-dark .link-arrow { color: var(--color-white); }
+.hx-dark .link-arrow:hover { color: var(--orange-400); }
